@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask Chat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
+</head>
+<body>
+   <!-- Controles del chat -->
+   <div class="controles">
+      <input id="nombre" type="text" placeholder="Tu nombre...">
+      <button onclick="cambiarNombre()">Cambiar Nombre</button>
+      <button onclick="limpiarChat()">Limpiar Chat</button>
+      <!-- Función extra: cambiar color -->
+      <select id="color-selector" onchange="cambiarColor()">
+         <option value="white">Blanco</option>
+         <option value="lightblue">Azul</option>
+         <option value="lightgreen">Verde</option>
+         <option value="lightyellow">Amarillo</option>
+      </select>
+   </div>
+
+   <div class="chat-container">
+      <div id="chat-box"></div>
+      <input id="message" type="text" placeholder="Escribe un mensaje...">
+      <button onclick="sendMessage()">Enviar</button>
+   </div>
+
+   <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+   <script>
+
+      var socket = io();
+
+      // Recibir mensajes con hora y nombre
+      socket.on('message', function(data)  {
+         var chatBox = document.getElementById('chat-box');
+         chatBox.innerHTML += `<p><strong>[${data.hora}] ${data.nombre}:</strong> ${data.mensaje}</p>`;
+         chatBox.scrollTop = chatBox.scrollHeight;
+      });
+
+      // Limpiar chat cuando el servidor lo ordene
+      socket.on('chat_limpiado', function() {
+         document.getElementById('chat-box').innerHTML = '';
+      });
+
+      socket.on('nuevo_color', function(color) {
+         document.body.style.backgroundColor = color;
+      });
+    
+      function sendMessage() {
+         var messageInput = document.getElementById('message');
+         var msg = messageInput.value;
+         if(msg.trim() != '') {
+            socket.send(msg);
+            messageInput.value = '';
+         }
+      }
+
+      // Función para cambiar nombre
+      function cambiarNombre() {
+         var nombre = document.getElementById('nombre').value;
+         if(nombre.trim() != '') {
+            socket.emit('cambiar_nombre', nombre);
+            document.getElementById('nombre').value = '';
+         }
+      }
+
+      // Función para limpiar chat
+      function limpiarChat() {
+         socket.emit('limpiar_chat');
+      }
+
+      // Función extra: cambiar color
+      function cambiarColor() {
+         var color = document.getElementById('color-selector').value;
+         socket.emit('cambiar_color', color);
+      }
+
+      // Enviar mensaje con Enter
+      document.getElementById('message').addEventListener('keypress', function(e) {
+         if(e.key === 'Enter') {
+            sendMessage();
+         }
+      });
+
+      // Cambiar nombre con Enter
+      document.getElementById('nombre').addEventListener('keypress', function(e) {
+         if(e.key === 'Enter') {
+            cambiarNombre();
+         }
+      });
+
+   </script>
+</body>
+</html>

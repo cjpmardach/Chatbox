@@ -1,0 +1,102 @@
+body{
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0%;
+}
+
+/* Estilos para los controles (nombre, limpiar, color) */
+.controles {
+    width: 400px;
+    background-color: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 10px;
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.controles input {
+    padding: 8px;
+    border: 1px solid #CCC;
+    border-radius: 5px;
+    outline: none;
+    flex: 1;
+    min-width: 100px;
+}
+
+.controles select {
+    padding: 8px;
+    border: 1px solid #CCC;
+    border-radius: 5px;
+    outline: none;
+    background-color: white;
+}
+
+.chat-container {
+    width: 400px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+#chat-box {
+    height: 300px;
+    overflow-y: scroll;
+    margin-bottom: 10px;
+    border: 1px solid #CCC;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+}
+
+/* Estilos para los mensajes con hora */
+#chat-box p {
+    margin: 5px 0;
+    padding: 5px;
+    background-color: white;
+    border-radius: 3px;
+    border-left: 3px solid #5cb85c;
+}
+
+#message {
+    width: calc(100% - 60px);
+    padding: 10px;
+    border: 1px solid #CCC;
+    border-radius: 5px;
+    outline: none;
+}
+
+button {
+    padding: 10px;
+    border: none;
+    background-color:#5cb85c ;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 2px;
+}
+
+button:hover {
+    background-color: #4cae4c;
+}
+
+/* Botón rojo para limpiar chat */
+.controles button:nth-child(3) {
+    background-color: #d9534f;
+}
+
+.controles button:nth-child(3):hover {
+    background-color: #c9302c;
+}
+
+body {
+    transition: background-color 0.5s;
+}
